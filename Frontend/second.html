@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SHEild - Safe Routes</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <!-- Leaflet Routing Machine CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.css" />
+  <!-- Our CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav id="navbar">
+    <div class="nav-center">🛡 SHEild</div>
+  </nav>
+
+  <!-- Map + buttons (hidden until login) -->
+  <button id="locate-btn" onclick="locateMe()">Locate Me</button>
+  <div id="map"></div>
+
+  <!-- Controls row (hidden until login) -->
+  <div id="controls-container">
+    <!-- Emergency contact form -->
+    <div id="contact-container">
+      <p>Add up to 2 Emergency Contacts:</p>
+      <input type="text" id="emergencyContact" placeholder="Phone number" maxlength="15" />
+      <button id="save-btn" onclick="saveContact()">Save</button>
+      <p id="saved-message"></p>
+    </div>
+
+    <!-- Destination box -->
+    <div id="route-box">
+      <p>Find Route:</p>
+      <input type="text" id="destination" placeholder="Enter destination" />
+      <button id="route-btn" onclick="showRoute()">Get Route</button>
+    </div>
+  </div>
+
+  <!-- Panic button -->
+  <button id="panic-btn" onclick="panic()">Panic</button>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <!-- Leaflet Routing Machine JS -->
+  <script src="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.js"></script>
+  <!-- Our JS -->
+  <script src="script.js"></script>
+</body>
+</html>

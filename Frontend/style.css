@@ -1,0 +1,217 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: url("https://images.unsplash.com/photo-1560780552-ba54683cb263?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D") 
+              no-repeat center center fixed;
+  background-size: cover;
+}
+
+/* ---------- Navigation bar ---------- */
+#navbar {
+  background: maroon;
+  color: white;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+#navbar .nav-center {
+  font-size: 18px;
+  font-weight: bold;
+}
+#navbar .nav-right a {
+  color: white;
+  margin-left: 15px;
+  text-decoration: none;
+  font-size: 14px;
+}
+#navbar .nav-right a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Map ---------- */
+#map {
+  height: 500px;
+  width: 100%;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+/* AUTH CONTAINER */
+#auth-container {
+  width: 320px;
+  margin: 80px auto;
+  padding: 25px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Toggle buttons (Login / Signup) */
+#auth-container > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+#auth-container button {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+#show-login-btn {
+  background-color: maroon;
+  color: #fff;
+}
+
+#show-signup-btn {
+  background-color: #444;
+  color: #fff;
+}
+
+#show-login-btn:hover {
+  background-color: #a00000;
+}
+
+#show-signup-btn:hover {
+  background-color: #222;
+}
+
+/* Forms */
+#login-form, #signup-form {
+  display: block;
+}
+
+#login-form input,
+#signup-form input {
+  width: 90%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+#login-form button,
+#signup-form button {
+  width: 95%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 6px;
+  border: none;
+  background-color: maroon;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+#login-form button:hover,
+#signup-form button:hover {
+  background-color: #a00000;
+}
+
+/* Error Messages */
+#login-error,
+#signup-error {
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+/* Responsive */
+@media (max-width: 400px) {
+  #auth-container {
+    width: 90%;
+    padding: 20px;
+  }
+}
+
+
+/* Panic button */
+#panic-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: red;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 70px;
+  height: 70px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* Locate Me button */
+#locate-btn {
+  margin-top: 10px;
+  padding: 8px 16px;
+  background: maroon;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Row for contact + destination */
+#form-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+}
+
+/* Contact box (left) */
+#contact-container {
+  flex: 1;
+  max-width: 45%;
+  background: #fff;
+  padding: 12px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  font-size: 14px;
+}
+
+/* Destination box (right) */
+#destination-container {
+  flex: 1;
+  max-width: 45%;
+  background: #fff;
+  padding: 12px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  font-size: 14px;
+}
+
+#destination-container input {
+  width: 70%;    /* smaller input box */
+  padding: 6px;
+  font-size: 14px;
+}
+
+#route-btn {
+  padding: 6px 12px;
+  margin-left: 5px;
+  background: maroon;
+  color: white;
+  border-radius: 6px;
+}
+
+#save-btn {
+  padding: 6px 12px;
+  margin-left: 5px;
+  background: green;
+  color: white;
+}
+
+#saved-message {
+  color: green;
+  margin-top: 8px;
+  font-size: 14px;
+}

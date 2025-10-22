@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SHEild - Safe Routes</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Loading Spinner -->
+   
+  <div id="loading-spinner" class="hidden">
+  <div class="spinner"></div>
+  <p>Calculating your safe route...</p>
+  </div>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
+
+  <!-- Our CSS -->
+  <link rel="stylesheet" href="style.css" />
+  
+</head>
+<body>
+ <!-- Navigation Bar -->
+<nav id="navbar">
+  <div class="nav-center">🛡 SHEild</div>
+  <div class="nav-right">
+    <a href="#">Home</a>
+    <a href="#">Profile</a>
+    <button id="theme-toggle">🌙</button>
+    <button id="help-btn">❓</button>
+  </div>
+</nav>
+
+<!-- Help / Info Popup -->
+<div id="help-popup" class="hidden">
+  <div class="help-content">
+    <h3>ℹ️  How SHEild Works</h3>
+    <ul>
+      <li><b>Sign In:</b> Login to start using SHEild.</li>
+      <li><b>Locate Me:</b> Pin your current position on the map.</li>
+      <li><b>Emergency Contacts:</b> Save up to 2 numbers for quick access.</li>
+      <li><b>Destination:</b> Type where you’re heading → Get a safe route.</li>
+      <li><b>Panic Button:</b> Tap in an emergency – sends location & alerts contacts.</li>
+    </ul>
+    <button id="close-help">Close</button>
+  </div>
+</div>  
+
+<div id="auth-container">
+  <!-- Toggle buttons -->
+  <div style="margin-bottom:10px;">
+    <button onclick="showLogin()" id="show-login-btn">Login</button>
+    <button onclick="showSignup()" id="show-signup-btn">Sign Up</button>
+  </div>
+
+  <!-- Login Form -->
+  <div id="login-form">
+    <h2>Login</h2>
+    <input type="email" id="email" placeholder="Enter Email" required><br>
+    <input type="password" id="password" placeholder="Enter Password" required><br>
+    <button onclick="login()">Sign In</button>
+    <p id="login-error" style="color:red;"></p>
+  </div>
+
+  <!-- Signup Form -->
+  <div id="signup-form" style="display:none;">
+    <h2>Sign Up</h2>
+    <input type="email" id="signup-email" placeholder="Enter Email" required><br>
+    <input type="password" id="signup-password" placeholder="Enter Password" required><br>
+    <button onclick="signup()">Sign Up</button>
+    <p id="signup-error" style="color:red;"></p>
+  </div>
+</div>
+
+  <!-- Login section 
+  <div id="login-container">
+    <h2>Your Safety! Our Priority</h2>
+    <p>Please sign in to continue:</p>
+    <input type="email" id="email" placeholder="Enter Email" required><br>
+    <input type="password" id="password" placeholder="Enter Password" required><br>
+    <button id="signin-btn" onclick="login()">Sign In</button>
+    <p id="login-error" style="color:red;"></p>
+  </div>
+-->
+   <!-- Map + buttons (hidden until login) -->
+  <div id="app-container" style="display:none;">
+    <button id="locate-btn" onclick="locateMe()">Locate Me</button>
+
+    <!-- Map -->
+    <div id="map"></div>
+
+    <div id="form-row">
+      <!-- Emergency contact form -->
+      <div id="contact-container">
+        <p>Add up to 2 Emergency Contacts:</p>
+        <input type="text" id="emergencyContact" placeholder="Phone number" maxlength = "15" />
+        <button id="save-btn" onclick="saveContact()">Save</button>
+        <p id="saved-message"></p>
+      </div>
+
+      <!-- Destination input -->
+       <div id="route-inputs" style="margin:10px;">
+  <input type="text" id="from" placeholder="From ">
+  <input type="text" id="destination" placeholder="To ">
+  <button onclick="calculateSafeRoute()">Show Route</button>
+</div>
+  <!-- Panic button -->
+  <button id="panic-btn" onclick="panic()">Panic</button>
+
+  <!-- Leaflet JS -->
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Our JS -->
+  <script src="script.js" defer></script>
+</body>
+</html>

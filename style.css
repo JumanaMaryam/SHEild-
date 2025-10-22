@@ -1,0 +1,410 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: url("https://images.unsplash.com/photo-1560780552-ba54683cb263?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D") 
+              no-repeat center center fixed;
+  background-size: cover;
+}
+
+/* ---------- Navigation bar ---------- */
+#navbar {
+  background: maroon;
+  color: white;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+#navbar .nav-center {
+  font-size: 18px;
+  font-weight: bold;
+}
+#navbar .nav-right a {
+  color: white;
+  margin-left: 15px;
+  text-decoration: none;
+  font-size: 14px;
+}
+#navbar .nav-right a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Map ---------- */
+#map {
+  height: 500px;
+  width: 100%;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+/* AUTH CONTAINER */
+#auth-container {
+  width: 320px;
+  margin: 80px auto;
+  padding: 25px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Toggle buttons (Login / Signup) */
+#auth-container > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+#auth-container button {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+#show-login-btn {
+  background-color: maroon;
+  color: #fff;
+}
+
+#show-signup-btn {
+  background-color: #444;
+  color: #fff;
+}
+
+#show-login-btn:hover {
+  background-color: #a00000;
+}
+
+#show-signup-btn:hover {
+  background-color: #222;
+}
+
+/* Forms */
+#login-form, #signup-form {
+  display: block;
+}
+
+#login-form input,
+#signup-form input {
+  width: 90%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+#login-form button,
+#signup-form button {
+  width: 95%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 6px;
+  border: none;
+  background-color: maroon;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+#login-form button:hover,
+#signup-form button:hover {
+  background-color: #a00000;
+}
+
+/* Error Messages */
+#login-error,
+#signup-error {
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+/* Responsive */
+@media (max-width: 400px) {
+  #auth-container {
+    width: 90%;
+    padding: 20px;
+  }
+}
+
+/* Panic button */
+#panic-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: red;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 70px;
+  height: 70px;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+  transition: all 0.3s ease-in-out;
+}
+
+/* Flashing animation on hover */
+#panic-btn:hover {
+  animation: panicFlash 0.8s infinite alternate;
+  transform: scale(1.1);
+}
+
+@keyframes panicFlash {
+  0% { background-color: red; box-shadow: 0 0 15px rgba(255, 0, 0, 0.8); }
+  100% { background-color: darkred; box-shadow: 0 0 30px rgba(255, 0, 0, 1); }
+}
+
+/* Locate Me button */
+#locate-btn {
+  margin-top: 10px;
+  padding: 8px 16px;
+  background: maroon;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Row for contact + destination */
+#form-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+}
+
+/* Contact box (left) */
+#contact-container {
+  flex: 1;
+  max-width: 45%;
+  background: #fff;
+  padding: 12px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  font-size: 14px;
+}
+
+/* Destination box (right) */
+#destination-container {
+  flex: 1;
+  max-width: 45%;
+  background: #fff;
+  padding: 12px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  font-size: 14px;
+}
+
+#destination-container input {
+  width: 70%;    /* smaller input box */
+  padding: 6px;
+  font-size: 14px;
+}
+
+#route-btn {
+  padding: 6px 12px;
+  margin-left: 5px;
+  background: maroon;
+  color: white;
+  border-radius: 6px;
+}
+
+#save-btn {
+  padding: 6px 12px;
+  margin-left: 5px;
+  background: green;
+  color: white;
+}
+
+#saved-message {
+  color: green;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+/* ---------- Button Hover Effects ---------- */
+button {
+  transition: all 0.2s ease-in-out;
+}
+
+button:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+/* ---------- Responsive Design ---------- */
+@media (max-width: 768px) {
+  #form-row {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  #contact-container,
+  #destination-container {
+    max-width: 90%;
+    margin-bottom: 15px;
+  }
+
+  #map {
+    height: 350px;
+  }
+
+  #login-container {
+    width: 85%;
+  }
+
+  #panic-btn {
+    width: 60px;
+    height: 60px;
+    font-size: 12px;
+  }
+
+  #navbar {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  #navbar .nav-right {
+    margin-top: 8px;
+  }
+}
+
+/* ---------- Dark / Light Mode ---------- */
+#theme-toggle {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  margin-left: 10px;
+  transition: transform 0.2s ease-in-out;
+}
+
+#theme-toggle:hover {
+  transform: scale(1.2);
+}
+
+/* Dark theme styles */
+body.dark-mode {
+  background: #121212;
+  color: #f1f1f1;
+}
+
+body.dark-mode #navbar {
+  background: #222;
+}
+
+body.dark-mode #login-container,
+body.dark-mode #contact-container,
+body.dark-mode #destination-container {
+  background: #1e1e1e;
+  color: #fff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.1);
+}
+
+body.dark-mode button {
+  color: white;
+}
+
+body.dark-mode #panic-btn {
+  box-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
+}
+
+/* ---------- Help / Info Popup ---------- */
+#help-btn {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  margin-left: 10px;
+  transition: transform 0.2s ease-in-out;
+}
+#help-btn:hover { transform: scale(1.2); }
+
+#help-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+#help-popup.hidden { display: none; }
+
+.help-content {
+  background: #fff;
+  color: #333;
+  padding: 25px;
+  border-radius: 12px;
+  width: 85%;
+  max-width: 400px;
+  text-align: left;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.help-content h3 { margin-top: 0; text-align: center; }
+.help-content ul { padding-left: 20px; }
+.help-content button {
+  background: maroon;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  display: block;
+  margin: 15px auto 0 auto;
+}
+
+/* Dark-mode variant */
+body.dark-mode .help-content {
+  background: #1e1e1e;
+  color: #f1f1f1;
+}
+
+/* ---------- Loading Spinner ---------- */
+#loading-spinner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-size: 16px;
+  z-index: 9998;
+}
+
+#loading-spinner.hidden {
+  display: none;
+}
+
+.spinner {
+  border: 6px solid #f3f3f3;
+  border-top: 6px solid maroon;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  animation: spin 1s linear infinite;
+  margin-bottom: 10px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
